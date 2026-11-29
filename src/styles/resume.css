@@ -1,0 +1,112 @@
+.page{--ink:#1f1b18;--muted:#766f67;--rule:#ddd8cf;
+  position:relative;width:794px;height:1122px;padding:var(--pt) var(--px) var(--pb);background:#fff;color:var(--ink);
+  font-family:var(--ff,Inter),sans-serif;font-size:var(--fs);line-height:var(--lh);overflow:hidden;word-break:break-word;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;text-rendering:optimizeLegibility;flex:none}
+.page,.page *{box-sizing:border-box}
+.page *{margin:0;padding:0}
+.page ul{list-style:none}
+.page.measure,.page.continuous{height:auto;overflow:visible}
+.page-inner{display:flow-root}
+
+/* 头部 */
+.r-head{display:flex;align-items:center;gap:20px;padding-bottom:calc(16px*var(--sp))}
+.r-id{flex:1;min-width:0}
+.r-name{font-size:2.15em;font-weight:700;line-height:1.18;letter-spacing:-.01em}
+.r-job{margin-top:.25em;font-size:1.08em;font-weight:500;color:var(--accent)}
+.r-contact{margin-top:.75em;display:flex;flex-wrap:wrap;gap:.3em 1.15em;color:var(--muted);font-size:.9em}
+.r-c{display:inline-block;position:relative;padding-left:1.45em;white-space:nowrap}
+.r-c .r-icon{position:absolute;left:0;top:50%;margin-top:-.525em;width:1.05em;height:1.05em;color:var(--accent)}
+.r-avatar{width:80px;height:80px;flex:none;border-radius:14px;background-size:cover;background-position:center;background-color:#eee}
+
+/* 板块标题（顶部横线） */
+.r-sec{position:relative;padding:calc(8px*var(--sp)) 0 5px;margin-bottom:calc(11px*var(--sp))}
+.r-sec span{display:inline-block;font-size:1.12em;font-weight:700;letter-spacing:.08em}
+
+/* 条目 */
+.r-item{position:relative;padding-bottom:calc(9px*var(--sp))}
+.r-item[data-t="awards"]{padding-bottom:calc(4px*var(--sp))}
+.r-item[data-t="skills"]{padding-bottom:calc(5px*var(--sp))}
+.r-item.last{padding-bottom:calc(18px*var(--sp))}
+.r-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.r-main{min-width:0}
+.r-t1{font-weight:600;font-size:1.04em}
+.r-t2{color:var(--muted);margin-left:.7em}
+.r-date{flex:none;color:var(--muted);font-size:.9em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.r-sub{color:var(--muted);font-size:.9em;margin-top:.1em}
+.r-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.25em .4em;margin:5px 0 6px}
+.r-link{color:var(--accent)}
+.r-list{margin-top:.3em}
+.r-list li{position:relative;padding-left:1.05em;margin-top:calc(2px*var(--sp))}
+.r-list li::before{content:"";position:absolute;left:.12em;top:.7em;width:.3em;height:.3em;border-radius:50%;background:var(--accent)}
+.r-list strong{font-weight:600}
+.r-summary{white-space:pre-line}
+.r-skill{display:grid;grid-template-columns:6.4em 1fr;gap:.8em;align-items:baseline}
+.r-label{font-weight:600}
+.r-chips{display:flex;flex-wrap:wrap;gap:.28em .4em}
+.r-chip{display:inline-block;padding:.18em .7em;border:1px solid var(--accent-hair);border-radius:99px;background:var(--accent-soft);font-size:.92em;line-height:1.2}
+.r-meta .r-chip{font-size:.84em}
+.r-page-no{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:11px;font-style:italic;color:#a8a29e}
+
+/* —— 模板 1：素净 —— */
+.tpl-minimal .r-avatar{order:2}
+/* 通栏灰线 + 覆盖其上的强调色段，两者同基准定位拼成一条线 */
+.tpl-minimal .r-sec::before{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--rule)}
+.tpl-minimal .r-sec span{position:relative}
+.tpl-minimal .r-sec span::after{content:"";position:absolute;left:0;bottom:-5px;width:100%;height:2px;background:var(--accent)}
+
+/* —— 模板 2：杂志 —— */
+.tpl-editorial{--rule:#cfc8bd}
+.tpl-editorial .r-head{flex-direction:column;text-align:center;gap:calc(10px*var(--sp));padding-bottom:calc(18px*var(--sp))}
+.tpl-editorial .r-name{font-size:2.2em;font-weight:600;letter-spacing:.14em}
+.tpl-editorial .r-job{letter-spacing:.24em;font-size:.98em}
+.tpl-editorial .r-contact{justify-content:center}
+.tpl-editorial .r-avatar{border-radius:50%;width:84px;height:84px}
+.tpl-editorial .r-sec{border-bottom:3px double var(--ink)}
+.tpl-editorial .r-sec span{color:var(--accent);font-weight:600;letter-spacing:.22em;font-size:1.08em}
+.tpl-editorial .r-list li::before{border-radius:0;transform:rotate(45deg);width:.26em;height:.26em}
+.tpl-editorial .r-chip{background:none;border:0;border-radius:0;padding:0;display:inline}
+.tpl-editorial .r-chip + .r-chip::before{content:"·";margin:0 .55em;color:var(--accent);font-weight:700}
+.tpl-editorial .r-chips,.tpl-editorial .r-meta{display:block}
+.tpl-editorial .r-link{margin-left:.8em}
+
+/* —— 模板 3：色带 —— */
+.tpl-banner .r-head{margin:calc(-1*var(--pt)) calc(-1*var(--px)) calc(14px*var(--sp));padding:calc(var(--pt) + 6px) var(--px) calc(22px*var(--sp));background:var(--accent);color:var(--on-accent)}
+.tpl-banner .r-job,.tpl-banner .r-contact{color:var(--on-accent)}
+.tpl-banner .r-job{opacity:.92}
+.tpl-banner .r-contact{opacity:.88}
+.tpl-banner .r-avatar{order:2;border-radius:50%;width:86px;height:86px;border:3px solid rgba(255,255,255,.6)}
+.tpl-banner .r-sec{border-bottom:2px solid var(--accent)}
+.tpl-banner .r-sec span{font-size:1.08em;letter-spacing:.06em}
+.tpl-banner .r-sec span::before{content:"";display:inline-block;width:.28em;height:.95em;margin-right:.55em;border-radius:2px;background:var(--accent);vertical-align:-.12em}
+.tpl-banner .r-row{align-items:center}
+.tpl-banner .r-date{background:var(--accent-soft);color:var(--ink);padding:.1em .7em;border-radius:99px;font-size:.84em}
+
+/* —— 模板 4：时间轴 —— */
+.tpl-timeline .r-avatar{border-radius:50%;width:78px;height:78px}
+.tpl-timeline .r-name{font-size:2.1em}
+.tpl-timeline .r-sec{border-bottom:1px solid var(--rule)}
+.tpl-timeline .r-sec span{display:inline-flex;align-items:center;gap:.65em}
+.tpl-timeline .r-sec span::before{content:"";width:.7em;height:.7em;border-radius:50%;border:2.5px solid var(--accent)}
+.tpl-timeline .r-item{padding-left:1.7em}
+.tpl-timeline .r-item::before{content:"";position:absolute;left:.15em;top:.5em;width:.6em;height:.6em;border-radius:50%;background:#fff;border:2px solid var(--accent);z-index:1}
+.tpl-timeline .r-item::after{content:"";position:absolute;left:calc(.45em - .75px);top:0;bottom:0;width:1.5px;background:var(--accent-line)}
+.tpl-timeline .r-item.first::after{top:.9em}
+.tpl-timeline .r-item.last::after{bottom:calc(18px*var(--sp))}
+.tpl-timeline .r-item:is([data-t="summary"],[data-t="skills"]){padding-left:0}
+.tpl-timeline .r-item:is([data-t="summary"],[data-t="skills"])::before,
+.tpl-timeline .r-item:is([data-t="summary"],[data-t="skills"])::after{display:none}
+.tpl-timeline .r-chip{background:none;border:1px solid var(--accent-line)}
+
+/* —— 顶部对齐方式（用户设置优先于模板默认） —— */
+.r-head.head-left{flex-direction:row;text-align:left}
+.r-head.head-left .r-id{order:0;text-align:left}
+.r-head.head-left .r-avatar{order:2}
+.r-head.head-left .r-contact{justify-content:flex-start}
+.r-head.head-center{flex-direction:column;text-align:center;gap:calc(10px*var(--sp))}
+.r-head.head-center .r-avatar{order:0}
+.r-head.head-center .r-id{order:1;flex:none;width:100%;text-align:center}
+.r-head.head-center .r-contact{justify-content:center}
+.r-head.head-right{flex-direction:row;text-align:right}
+.r-head.head-right .r-avatar{order:0}
+.r-head.head-right .r-id{order:1;text-align:right}
+.r-head.head-right .r-contact{justify-content:flex-end}
