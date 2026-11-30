@@ -71,6 +71,11 @@ function chips(value: unknown): string {
   return splitList(value).map((tag) => `<span class="r-chip"><span class="r-chip-t">${esc(tag)}</span></span>`).join('')
 }
 
+/** 技能用纯文本展示，项间以 · 分隔；斜杠留给技能项内部（如 JavaScript / TypeScript） */
+function skillText(value: unknown): string {
+  return esc(splitList(value).join(' · '))
+}
+
 function headHTML(state: ResumeState): string {
   const profile = state.profile
   const contacts: [string, string][] = [
@@ -118,7 +123,7 @@ function itemHTML(state: ResumeState, sec: SectionId, item: Record<string, strin
     case 'awards':
       return `<article class="${cls}" data-t="awards">${row(item.name, item.issuer, item.period)}</article>`
     case 'skills':
-      return `<article class="${cls}" data-t="skills"><div class="r-skill"><span class="r-label">${esc(item.label)}</span><span class="r-chips">${chips(item.content)}</span></div></article>`
+      return `<article class="${cls}" data-t="skills"><div class="r-skill"><span class="r-label">${esc(item.label)}</span><span class="r-skill-text">${skillText(item.content)}</span></div></article>`
   }
 }
 

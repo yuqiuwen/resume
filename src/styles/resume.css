@@ -42,6 +42,7 @@
 .r-summary{white-space:pre-line}
 .r-skill{display:grid;grid-template-columns:6.4em 1fr;gap:.8em;align-items:baseline}
 .r-label{font-weight:600}
+.r-skill-text{white-space:pre-wrap}
 .r-chips{display:flex;flex-wrap:wrap;gap:.28em .4em}
 .r-chip{display:inline-block;padding:.18em .7em;border:1px solid var(--accent-hair);border-radius:99px;background:var(--accent-soft);font-size:.92em;line-height:1.2}
 .r-meta .r-chip{font-size:.84em}

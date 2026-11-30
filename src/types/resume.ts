@@ -169,7 +169,7 @@ export const SCHEMA: Record<ItemSectionId, SectionSchema> = {
     secondary: 'content',
     fields: [
       { key: 'label', label: '分组名称', placeholder: '如：设计工具', span: 'wide' },
-      { key: 'content', label: '技能项', placeholder: '用逗号分隔，如：Figma, Sketch', span: 'wide' },
+      { key: 'content', label: '技能项', placeholder: '用逗号分隔，如：JavaScript / TypeScript · React · Vue', span: 'wide' },
     ],
   },
 }
