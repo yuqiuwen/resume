@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type ChangeEvent, type DragEvent } from 'react'
 import {
-  ArrowDown, ArrowUp, ChevronDown, Copy, Eye, EyeOff, GripVertical,
+  ArrowDown, ArrowUp, ChevronDown, ChevronsDownUp, ChevronsUpDown, Copy, Eye, EyeOff, GripVertical,
   Plus, Trash2, Upload, UserRound,
 } from 'lucide-react'
 import {
-  SCHEMA, SECTION_IDS, uid,
+  ITEM_KEYS, SCHEMA, SECTION_IDS, uid,
   type ResumeState, type SectionId, type ItemSectionId, type AnyItem, type SectionConfig,
 } from '../types/resume'
 import { blankState, sampleState } from '../data/sample'
@@ -70,6 +70,18 @@ export function EditorPanel({ state, onChange, notify }: Props) {
     if (next.has(value)) next.delete(value)
     else next.add(value)
     return next
+  }
+
+  const allItemIds = ITEM_KEYS.flatMap((id) => state.items[id].map((item) => item.id))
+  const allExpanded = openSec.size === SECTION_IDS.length && allItemIds.every((id) => openItem.has(id))
+  const toggleAll = () => {
+    if (allExpanded) {
+      setOpenSec(new Set())
+      setOpenItem(new Set())
+    } else {
+      setOpenSec(new Set(SECTION_IDS))
+      setOpenItem(new Set(allItemIds))
+    }
   }
 
   const clearMarks = () => {
@@ -360,9 +372,19 @@ export function EditorPanel({ state, onChange, notify }: Props) {
       onDragEnd={endDrag}
     >
       {profileCard()}
-      <div className="flex items-end justify-between px-1 pt-3">
-        <h3 className="text-[11px] font-semibold uppercase tracking-[.16em] text-stone-400">内容板块</h3>
-        <p className="flex items-center gap-1 text-[11px] text-stone-400">
+      <div className="flex items-center justify-between px-1 pt-3">
+        <div className="flex items-center gap-2">
+          <h3 className="text-[11px] font-semibold uppercase tracking-[.16em] text-stone-400">内容板块</h3>
+          <button
+            className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] text-stone-500 transition hover:bg-stone-200/60 hover:text-stone-900"
+            title={allExpanded ? '收起全部板块与条目' : '展开全部板块与条目'}
+            onClick={toggleAll}
+          >
+            {allExpanded ? <ChevronsDownUp className="size-3.5" /> : <ChevronsUpDown className="size-3.5" />}
+            {allExpanded ? '全部收起' : '全部展开'}
+          </button>
+        </div>
+        <p className="hidden items-center gap-1 text-[11px] text-stone-400 sm:flex">
           拖动 <GripVertical className="-mt-0.5 inline size-3" /> 或点箭头调整顺序
         </p>
       </div>

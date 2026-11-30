@@ -52,10 +52,10 @@ export interface StyleConfig {
 }
 
 export const FONT_CN = [
+  { name: '苹方 / 雅黑', stack: 'PingFang SC,Microsoft YaHei,Hiragino Sans GB' },
   { name: '思源黑体', stack: 'Noto Sans SC,Source Han Sans SC' },
   { name: '思源宋体', stack: 'Noto Serif SC,Source Han Serif SC' },
   { name: '霞鹜文楷', stack: 'LXGW WenKai,Kaiti SC,KaiTi' },
-  { name: '苹方 / 雅黑', stack: 'PingFang SC,Microsoft YaHei,Hiragino Sans GB' },
 ] as const
 
 export const FONT_EN = [
@@ -66,7 +66,7 @@ export const FONT_EN = [
 ] as const
 
 export const DEFAULT_FONT_CN = FONT_CN[0].stack
-export const SERIF_FONT_CN = FONT_CN[1].stack
+export const SERIF_FONT_CN = FONT_CN[2].stack
 export const DEFAULT_FONT_EN = FONT_EN[0].stack
 
 /** 字体栈会写进 style 属性，先去掉可能破坏 HTML/CSS 的字符 */
@@ -77,6 +77,32 @@ export function cleanFontStack(value: unknown, fallback: string): string {
     .trim()
     .slice(0, 200)
   return cleaned || fallback
+}
+
+const GENERIC_FONT = /^(monospace|sans-serif|serif|cursive|fantasy|system-ui|ui-sans-serif|ui-serif|ui-monospace)$/i
+
+const fontFamilies = (value: unknown): string[] => String(value ?? '')
+  .replace(/["']/g, '')
+  .split(',')
+  .map((part) => part.trim().replace(/\s+/g, ' '))
+  .filter((part) => part && !GENERIC_FONT.test(part))
+
+/** 忽略通用族、大小写与 fallback 差异后，找出对应的预设字体 */
+export function findFontPreset(
+  value: unknown,
+  presets: readonly { readonly name: string; readonly stack: string }[],
+): { name: string; stack: string } | undefined {
+  const families = fontFamilies(value).map((family) => family.toLowerCase())
+  if (!families.length) return undefined
+  const exact = presets.find((preset) => fontFamilies(preset.stack).map((family) => family.toLowerCase()).join(',') === families.join(','))
+  if (exact) return exact
+  // 旧数据常带有不同的 fallback，只要主字体一致就回显对应预设
+  return presets.find((preset) => fontFamilies(preset.stack)[0]?.toLowerCase() === families[0])
+}
+
+/** 自定义字体时展示当前主字体名，而不是只写“自定义…” */
+export function fontPrimaryName(value: unknown): string {
+  return fontFamilies(value)[0] ?? ''
 }
 
 export const effectiveAlign = (style: Pick<StyleConfig, 'template' | 'align'>): HeaderAlign =>

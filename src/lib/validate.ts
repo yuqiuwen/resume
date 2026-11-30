@@ -7,6 +7,12 @@ import { blankState, sampleState } from '../data/sample'
 
 const text = (value: unknown): string => (value === undefined || value === null ? '' : String(value))
 
+/** 旧版默认中文字体栈，加载本地数据时迁移到当前默认（苹方 / 雅黑） */
+const LEGACY_DEFAULT_FONT_CN = [
+  'Noto Sans SC,Source Han Sans SC',
+  'Noto Sans SC,PingFang SC,Microsoft YaHei,Hiragino Sans GB,sans-serif',
+]
+
 function normalizeSections(raw: unknown): ResumeState['sections'] {
   const result: ResumeState['sections'] = []
   const seen = new Set<SectionId>()
@@ -121,7 +127,8 @@ export function normalize(src: unknown): ResumeState {
     if (typeof style.density === 'number' && Number.isFinite(style.density)) {
       out.style.density = Math.max(0, Math.min(100, Math.round(style.density)))
     }
-    out.style.fontCn = cleanFontStack(style.fontCn, out.style.template === 'editorial' ? SERIF_FONT_CN : DEFAULT_FONT_CN)
+    const fontCn = cleanFontStack(style.fontCn, out.style.template === 'editorial' ? SERIF_FONT_CN : DEFAULT_FONT_CN)
+    out.style.fontCn = LEGACY_DEFAULT_FONT_CN.includes(fontCn) ? DEFAULT_FONT_CN : fontCn
     out.style.fontEn = cleanFontStack(style.fontEn, DEFAULT_FONT_EN)
   }
   return out

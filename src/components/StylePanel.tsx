@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { AlignCenter, AlignLeft, AlignRight, Check } from 'lucide-react'
-import { ACCENTS, TEMPLATES, FONT_CN, FONT_EN, effectiveAlign, type HeaderAlign, type StyleConfig, type TemplateId } from '../types/resume'
+import { ACCENTS, TEMPLATES, FONT_CN, FONT_EN, effectiveAlign, findFontPreset, fontPrimaryName, type HeaderAlign, type StyleConfig, type TemplateId } from '../types/resume'
 
 const lines = (x: number, y: number, width: number, count: number, gap = 4) =>
   Array.from({ length: count }, (_, index) => `<rect x="${x}" y="${y + index * gap}" width="${index === count - 1 ? width * 0.6 : width}" height="1.5" rx=".75" fill="#d6d3d1"/>`).join('')
@@ -85,25 +85,26 @@ export function StylePanel({ style, onChange }: Props) {
             { key: 'fontEn', label: '英文字体', presets: FONT_EN },
           ] as const).map(({ key, label, presets }) => {
             const current = style[key] ?? ''
-            const isCustom = !presets.some((preset) => preset.stack === current)
+            const matched = findFontPreset(current, presets)
             return (
               <div key={key}>
                 <div className="mb-1 text-[10px] text-stone-400">{label}</div>
                 <select
                   className="inp !px-2 !py-1.5 !text-xs"
                   data-font={key}
-                  value={isCustom ? '__custom__' : current}
+                  value={matched ? matched.stack : '__custom__'}
                   onChange={(event) => {
                     const value = event.target.value
-                    patch({ [key]: value === '__custom__' ? '' : value } as Partial<StyleConfig>)
+                    // 切到自定义时保留当前字体栈，方便在下方输入框里继续改
+                    patch({ [key]: value === '__custom__' ? current : value } as Partial<StyleConfig>)
                   }}
                 >
                   {presets.map((preset) => (
                     <option key={preset.name} value={preset.stack}>{preset.name}</option>
                   ))}
-                  <option value="__custom__">自定义…</option>
+                  <option value="__custom__">{current ? `自定义 · ${fontPrimaryName(current)}` : '自定义…'}</option>
                 </select>
-                {isCustom && (
+                {!matched && (
                   <input
                     className="inp mt-1 !px-2 !py-1.5 !text-xs"
                     data-font-input={key}

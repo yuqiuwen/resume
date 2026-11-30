@@ -116,7 +116,7 @@ export default function App() {
   return (
     <>
       <div className="no-print flex h-screen flex-col">
-        <header className="relative z-30 flex h-14 shrink-0 items-center justify-between gap-3 border-b border-stone-200 bg-[#faf8f5]/90 px-4 backdrop-blur">
+        <header className="relative z-30 flex h-14 shrink-0 items-center justify-between gap-3 border-b border-stone-200 bg-[#faf8f5]/90 px-4 md:backdrop-blur">
           <div className="flex items-center gap-2.5">
             <img src={logo} alt="简历工坊" className="size-9 shrink-0 rounded-[10px] object-cover" />
             <div className="hidden leading-tight sm:block">
@@ -133,10 +133,12 @@ export default function App() {
                   key={mode.id}
                   data-view={mode.id}
                   data-on={view === mode.id}
+                  title={mode.label}
+                  aria-label={mode.label}
                   className={`seg-btn ${mode.id === 'split' ? 'max-lg:hidden' : ''}`}
                   onClick={() => setView(mode.id)}
                 >
-                  <Icon className="size-3.5" />{mode.label}
+                  <Icon className="size-3.5" /><span className="hidden sm:inline">{mode.label}</span>
                 </button>
               )
             })}
@@ -148,12 +150,12 @@ export default function App() {
                 <Palette className="size-4" /><span className="hidden md:inline">样式</span>
               </button>
               {popup === 'style' && (
-                <div className="absolute right-0 top-full z-40 mt-2 w-[340px] rounded-2xl border border-stone-200 bg-white shadow-[0_20px_60px_-15px_rgba(40,30,20,.3)]">
+                <div className="fixed inset-x-3 top-16 z-40 max-h-[calc(100vh-5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-stone-200 bg-white shadow-[0_20px_60px_-15px_rgba(40,30,20,.3)] md:absolute md:inset-x-auto md:right-0 md:top-full md:mt-2 md:w-[340px]">
                   <StylePanel style={state.style} onChange={(style) => setState((current) => ({ ...current, style }))} />
                 </div>
               )}
             </div>
-            <button className="btn btn-ghost" onClick={() => fileRef.current?.click()}>
+            <button className="btn btn-ghost" title="导入" aria-label="导入" onClick={() => fileRef.current?.click()}>
               <Upload className="size-4" /><span className="hidden md:inline">导入</span>
             </button>
             <input
@@ -168,11 +170,11 @@ export default function App() {
               }}
             />
             <div className="relative" data-pop-root>
-              <button data-pop="export" className="btn btn-dark" onClick={() => setPopup(popup === 'export' ? null : 'export')}>
-                <Download className="size-4" />导出<ChevronDown className="size-3.5 opacity-70" />
+              <button data-pop="export" className="btn btn-dark" title="导出" aria-label="导出" onClick={() => setPopup(popup === 'export' ? null : 'export')}>
+                <Download className="size-4" /><span className="hidden sm:inline">导出</span><ChevronDown className="hidden size-3.5 opacity-70 sm:block" />
               </button>
               {popup === 'export' && (
-                <div className="absolute right-0 top-full z-40 mt-2 w-[300px] rounded-2xl border border-stone-200 bg-white p-1.5 shadow-[0_20px_60px_-15px_rgba(40,30,20,.3)]">
+                <div className="fixed inset-x-3 top-16 z-40 max-h-[calc(100vh-5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-stone-200 bg-white p-1.5 shadow-[0_20px_60px_-15px_rgba(40,30,20,.3)] md:absolute md:inset-x-auto md:right-0 md:top-full md:mt-2 md:w-[300px]">
                   <button data-export="pdf" className="menu-item" onClick={() => void runExport('pdf')}>
                     <Printer className="mt-0.5 size-4 text-stone-500" />
                     <span><b className="block text-[13px] font-medium">PDF</b><span className="text-xs text-stone-400">调用浏览器打印 · A4 自动分页</span></span>
